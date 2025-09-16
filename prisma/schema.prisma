@@ -1,0 +1,48 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id    String  @id @default(uuid())
+  email String  @unique
+  name  String?
+  role  String  @default("user")
+  buyers Buyer[]
+}
+
+model Buyer {
+  id          String   @id @default(uuid())
+  fullName    String
+  email       String?
+  phone       String
+  city        String
+  propertyType String
+  bhk         String?
+  purpose     String
+  budgetMin   Int?
+  budgetMax   Int?
+  timeline    String
+  source      String
+  notes       String?
+  tags        String[]
+  status      String  @default("New")
+  ownerId     String
+  updatedAt   DateTime @updatedAt
+  owner       User     @relation(fields: [ownerId], references: [id])
+  history     BuyerHistory[]
+}
+
+model BuyerHistory {
+  id        String   @id @default(uuid())
+  buyerId   String
+  changedBy String
+  changedAt DateTime @default(now())
+  diff      Json
+  buyer     Buyer @relation(fields: [buyerId], references: [id])
+}

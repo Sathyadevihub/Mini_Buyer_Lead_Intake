@@ -1,0 +1,5 @@
+- Ownership enforcement on update/delete (currently skipped in handler)
+- Concurrency checks (updatedAt) on edit
+- Rate limiting middleware
+- UI polish and accessibility enhancements
+- Convert to App Router (optional)

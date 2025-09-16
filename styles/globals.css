@@ -1,0 +1,4 @@
+body { font-family: Inter, Arial, sans-serif; padding: 20px; }
+input,select,textarea{padding:8px;margin:4px 0;width:100%;}
+.table{border-collapse:collapse;width:100%;}
+.table th,.table td{border:1px solid #ddd;padding:8px;text-align:left}
